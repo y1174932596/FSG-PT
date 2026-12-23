@@ -1,0 +1,786 @@
+{
+  "schema_version": 1,
+  "model_id": "FSG-PT",
+  "model_full_name": "Framelet-Sparse-Periodic-Gated Pre-Training",
+  "model_slug": "fsg-pt",
+  "version": "v1.0.0",
+  "status": "FROZEN",
+  "frozen_at": "2026-12-10T22:55:00+08:00",
+  "decision_source": "[internal workbench reference omitted]",
+  "code": {
+    "repo": "../paper-reference-projects/BasicTS",
+    "branch": "dev",
+    "release_tag": "model/fsg-pt-v1.0",
+    "release_commit": "27b36c51761208c5735221a60a41591a7a31b8c8",
+    "archive_tag": "model/fsg-pt-v1.0-r07-archive",
+    "archive_commit": "12d9504d1297c4699be9df5b1973d6e84a8a3d37",
+    "package": "src/basicts/models/FSGPT",
+    "legacy_frozen_module": "src/basicts/models/DoP/arch/r07_core.py",
+    "cli_entrypoint": "examples/forecasting/fsgpt_pems.py",
+    "parity_test": "tests/test_fsgpt_v1_parity.py",
+    "parity_verified_diff": 0.0
+  },
+  "architecture": {
+    "stage1": {
+      "core_class": "FSGPTPretrainCore",
+      "wrapper_class": "FSGPTPretrainForForecasting",
+      "node_agnostic": true,
+      "used_length": 2016,
+      "patch_size": 12,
+      "d_model": 96,
+      "out_dim": 96,
+      "lev": 1,
+      "num_spa_layers": 3,
+      "num_spatial_mix_layers": 2,
+      "nhead": 4,
+      "anchors_active_count": 11,
+      "mask_unsupervised_last_anchor": true,
+      "dropout": 0.1,
+      "head_dropout": 0.1,
+      "rep_reg_weight": 0.5,
+      "tail_loss_weight": 2.5,
+      "tail_steps": 288,
+      "params_3L_main": 305970,
+      "params_2L_lite": 212414
+    },
+    "stage2": {
+      "core_class": "FSGPTCachedGraphWaveNetCore",
+      "wrapper_class": "FSGPTCachedForecastForForecasting",
+      "downstream_backbone": "GraphWaveNet (verbatim 8-layer, zero internal modification)",
+      "train_cache_replicas": 8,
+      "use_conflict_gate": true,
+      "conflict_gate_channels": 256,
+      "conflict_aug_prob": 0.15,
+      "batch_size": 32,
+      "lr_schedule": "bs32_step",
+      "epochs": 200
+    }
+  },
+  "checkpoints": {
+    "stage1_v1_main_3L": {
+      "PEMS08": {
+        "exp_id": "025-r07_v31_and_l2_conflict_gate",
+        "task_key": "p01_pems08_v31_3L_lite_s1_pre",
+        "path": "experiments/025-r07_v31_and_l2_conflict_gate/raw_logs/remote_final/cloud-gpu/full_runs/p01_pems08_v31_3L_lite_s1_pre/9ea04f16ed9b54c0b08d4433ca72cb48/R07PretrainForForecasting_best_val_MAE.pt",
+        "bytes": 4493836,
+        "sha256": "00cb94fe8a19dcf07eb06547374f48e140f51da98e99b2ef4228b9098b54049a"
+      },
+      "PEMS03": {
+        "exp_id": "025-r07_v31_and_l2_conflict_gate",
+        "task_key": "p02_pems03_v31_3L_lite_7d_s5_pre",
+        "path": "experiments/025-r07_v31_and_l2_conflict_gate/raw_logs/remote_final/cloud-gpu/full_runs/p02_pems03_v31_3L_lite_7d_s5_pre/2163e2085f07b2f1b9e3203ae4541ba6/R07PretrainForForecasting_best_val_MAE.pt",
+        "bytes": 5685004,
+        "sha256": "359518b054041f5bd9b0552d0cc888c7169036ae4db2e1cf163b5b8f776dd1be"
+      },
+      "PEMS04": {
+        "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+        "task_key": "m01_pems04_v31_3L_lite_7d_s1_pre",
+        "path": "experiments/027-r07_v31_pems04_pems07_v1_baseline/raw_logs/remote_final/cloud-gpu/full_runs/m01_pems04_v31_3L_lite_7d_s1_pre/b16bde105f80e6c5962bfcbfc9f3518e/R07PretrainForForecasting_best_val_MAE.pt",
+        "bytes": 5277964,
+        "sha256": "17a18fca5d12c603be8b22b1b9a8c41a790b37950970b106807b7040868540ed"
+      },
+      "PEMS07": {
+        "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+        "task_key": "m05_pems07_v31_3L_lite_7d_s5_pre",
+        "path": "experiments/027-r07_v31_pems04_pems07_v1_baseline/raw_logs/remote_final/cloud-gpu/full_runs/m05_pems07_v31_3L_lite_7d_s5_pre/fa5c7ca8c7006246dbc8491d6ed7f523/R07PretrainForForecasting_best_val_MAE.pt",
+        "bytes": 13503244,
+        "sha256": "7fe327e71226348bc947c9f1f3302625a47747a35932951357c6d4d3d77e2efa"
+      }
+    },
+    "stage1_v1_lite_2L": {
+      "PEMS08": {
+        "exp_id": "024-r07_v3_lag167_rescue",
+        "task_key": "pems08_t13_v3_2L_lite_s1_best",
+        "path": "experiments/024-r07_v3_lag167_rescue/pretrained_inputs/pems08_t13_v3_2L_lite_s1_best.pt",
+        "bytes": 3231216,
+        "sha256": "5ae9e2596d2df4f58ddb62c3a3c932edb11eaa49bc0a54bef8e13b61fabfc3c1"
+      },
+      "PEMS03": {
+        "exp_id": "024-r07_v3_lag167_rescue",
+        "task_key": "pems03_t15_v3_2L_lite_7d_best",
+        "path": "experiments/024-r07_v3_lag167_rescue/pretrained_inputs/pems03_t15_v3_2L_lite_7d_best.pt",
+        "bytes": 4025328,
+        "sha256": "d0dc7f5fcfa65397814481ca4474df59570c211f1dbc993c0c32e11f8d3eea0d"
+      }
+    },
+    "stage2_v1_main_3L": {
+      "PEMS08_s42": {
+        "exp_id": "025-r07_v31_and_l2_conflict_gate",
+        "task_key": "p06_pems08_v31_3L_s2_k8_l2gate",
+        "path": "experiments/025-r07_v31_and_l2_conflict_gate/raw_logs/remote_final/cloud-gpu/full_runs/p06_pems08_v31_3L_s2_k8_l2gate/ba9ba18ed162ac1c2580b9e359d28c6d/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6225402,
+        "sha256": "29299268c67a36bf55755b5ecff99d0945f345e229205bef767ec85cc66059f4"
+      },
+      "PEMS08_s43": {
+        "exp_id": "026-r07_l2gate_v2_and_microtune",
+        "task_key": "q05_pems08_p01_3L_k8_l2gate_s43",
+        "path": "experiments/026-r07_l2gate_v2_and_microtune/raw_logs/remote_final/cloud-gpu/full_runs/q05_pems08_p01_3L_k8_l2gate_s43/4bc5a197bc5ea9db6c62df476f410cf4/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6225402,
+        "sha256": "1232ca88d88a1604201f554b8ca8ea52c8d3115304f16550444698a6d828d720"
+      },
+      "PEMS08_s44": {
+        "exp_id": "026-r07_l2gate_v2_and_microtune",
+        "task_key": "q06_pems08_p01_3L_k8_l2gate_s44",
+        "path": "experiments/026-r07_l2gate_v2_and_microtune/raw_logs/remote_final/cloud-gpu/full_runs/q06_pems08_p01_3L_k8_l2gate_s44/31fc7b2354bf39990d2b4aa30f5cbec6/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6225402,
+        "sha256": "e922aadf29a1d99f1f758c3a12625aa98f9205c49d4a1d53459004563e6ece0f"
+      },
+      "PEMS03_s42": {
+        "exp_id": "025-r07_v31_and_l2_conflict_gate",
+        "task_key": "p08_pems03_v31_3L_7d_s2_k8_l2gate",
+        "path": "experiments/025-r07_v31_and_l2_conflict_gate/raw_logs/remote_final/cloud-gpu/full_runs/p08_pems03_v31_3L_7d_s2_k8_l2gate/3b58e5efc3a9bfffde32cf288f1bec0a/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6270330,
+        "sha256": "88590a4d8efc4c28b6105a3c730840f0965f7b60aea5c61753afbb64542b9f36"
+      },
+      "PEMS03_s43": {
+        "exp_id": "028-r07_v31_3seed_closure_and_pems04_aug",
+        "task_key": "s01_pems03_p02_3L_k8_l2gate_s43",
+        "path": "experiments/028-r07_v31_3seed_closure_and_pems04_aug/raw_logs/remote_final/cloud-gpu/full_runs/s01_pems03_p02_3L_k8_l2gate_s43/a0cb1e2427ca11535844130e853f9f4f/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6270330,
+        "sha256": "fabb5a822aecff61bb37aa63c756073e063946e2916bd531eda6672c2959d7f5"
+      },
+      "PEMS03_s44": {
+        "exp_id": "028-r07_v31_3seed_closure_and_pems04_aug",
+        "task_key": "s02_pems03_p02_3L_k8_l2gate_s44",
+        "path": "experiments/028-r07_v31_3seed_closure_and_pems04_aug/raw_logs/remote_final/cloud-gpu/full_runs/s02_pems03_p02_3L_k8_l2gate_s44/ac4f49e66dc096d747460656d7917489/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6270330,
+        "sha256": "277993e96f5507ef77ce8dd7dd9ca1f2d21b04e856fc2fdb035b91a48268c660"
+      },
+      "PEMS04_s42": {
+        "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+        "task_key": "m04_pems04_v31_3L_7d_s2_k8_l2gate",
+        "path": "experiments/027-r07_v31_pems04_pems07_v1_baseline/raw_logs/remote_final/cloud-gpu/full_runs/m04_pems04_v31_3L_7d_s2_k8_l2gate/33e4641f883940250dafbb2b75889e13/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6258042,
+        "sha256": "32672ebebcea5854d4269c6e45c9a8215490dfa27482e8b497b64a71f8107902"
+      },
+      "PEMS04_s43": {
+        "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+        "task_key": "m10_pems04_v31_3L_7d_s2_k8_l2gate_s43",
+        "path": "experiments/027-r07_v31_pems04_pems07_v1_baseline/raw_logs/remote_final/cloud-gpu/full_runs/m10_pems04_v31_3L_7d_s2_k8_l2gate_s43/ab40c5afafbd852b535a52f96ef00056/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6258042,
+        "sha256": "651ed898c4630ad74976c166467d4db97e462a8c681538ccc52e9e815af892a3"
+      },
+      "PEMS04_s44": {
+        "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+        "task_key": "m11_pems04_v31_3L_7d_s2_k8_l2gate_s44",
+        "path": "experiments/027-r07_v31_pems04_pems07_v1_baseline/raw_logs/remote_final/cloud-gpu/full_runs/m11_pems04_v31_3L_7d_s2_k8_l2gate_s44/d7022db25d38a58dc276ea4f7993de7c/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6258042,
+        "sha256": "e2f11ac62789ef06caaf32f8f3e7ece2ed5fc739a8509c827efeecc4415524ae"
+      },
+      "PEMS07_s42": {
+        "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+        "task_key": "m08_pems07_v31_3L_7d_s2_k8_l2gate",
+        "path": "experiments/027-r07_v31_pems04_pems07_v1_baseline/raw_logs/remote_final/cloud-gpu/full_runs/m08_pems07_v31_3L_7d_s2_k8_l2gate/cd135438b4ef658ddb784abdb4c4021b/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6396282,
+        "sha256": "24acc2c216d39844ff6742d7099af932e78c71b25bef1443de43eb3757d603b2"
+      },
+      "PEMS07_s43": {
+        "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+        "task_key": "w2_p07_3L_s43",
+        "path": "experiments/029-fsgpt_v1_paper_gaps_and_ablations/raw_logs/remote_final/cloud-gpu/full_runs/w2_p07_3L_s43/166dc86f57e1799c23e062fce4c2d42a/FSGPTCachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6396282,
+        "sha256": "601819539c49dc4c449447eb1fdd3aa512880a8ad42edf693eb8b72c6e3756f2"
+      },
+      "PEMS07_s44": {
+        "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+        "task_key": "w2_p07_3L_s44",
+        "path": "experiments/029-fsgpt_v1_paper_gaps_and_ablations/raw_logs/remote_final/cloud-gpu/full_runs/w2_p07_3L_s44/a79a37eaafa798a88d1960590d8640f8/FSGPTCachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6396282,
+        "sha256": "bdb1f01de958699669684830fa513bec007067f5bcbce821c6187c5ebb03ee53"
+      }
+    },
+    "stage2_v1_cross_city_p07": {
+      "PEMS07_to_PEMS03": {
+        "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+        "task_key": "w2_cc_p07_to_p03",
+        "path": "experiments/029-fsgpt_v1_paper_gaps_and_ablations/raw_logs/remote_final/cloud-gpu/full_runs/w2_cc_p07_to_p03/439a9e2ee56fe39ca06f1dbe72385256/FSGPTCachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6270330,
+        "sha256": "109aab22f2016e6561b38615efe84090ce8b5576f3343a74bf163c1458ecb88b"
+      },
+      "PEMS07_to_PEMS04": {
+        "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+        "task_key": "w2_cc_p07_to_p04",
+        "path": "experiments/029-fsgpt_v1_paper_gaps_and_ablations/raw_logs/remote_final/cloud-gpu/full_runs/w2_cc_p07_to_p04/d7ad5403a903c11e188d2931d3cd032b/FSGPTCachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6258042,
+        "sha256": "6d06c0b305b7a47d14efa49d7f2fed624bd0f5ee762508982cb944bdfc5f1c30"
+      },
+      "PEMS07_to_PEMS08": {
+        "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+        "task_key": "w2_cc_p07_to_p08",
+        "path": "experiments/029-fsgpt_v1_paper_gaps_and_ablations/raw_logs/remote_final/cloud-gpu/full_runs/w2_cc_p07_to_p08/ca33a8d3e3644e5d9372a1ee152c12ba/FSGPTCachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6225402,
+        "sha256": "8fc5f6820ee827813104b021b3b136396f0329edfdacd4b072a060514fb346c5"
+      }
+    },
+    "stage2_v1_lite_2L": {
+      "PEMS08_s42": {
+        "exp_id": "025-r07_v31_and_l2_conflict_gate",
+        "task_key": "p04_pems08_t13_s1_k8_l2gate",
+        "path": "experiments/025-r07_v31_and_l2_conflict_gate/raw_logs/remote_final/cloud-gpu/full_runs/p04_pems08_t13_s1_k8_l2gate/b99a2d7a77e3e0a0fe10cd08838ad6af/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6225402,
+        "sha256": "6e68e4dd054694e25d7e9402efcc779d944899e44db9089830cb662866a50baf"
+      },
+      "PEMS08_s43": {
+        "exp_id": "028-r07_v31_3seed_closure_and_pems04_aug",
+        "task_key": "s04_pems08_t13_2L_k8_l2gate_s43",
+        "path": "experiments/028-r07_v31_3seed_closure_and_pems04_aug/raw_logs/remote_final/cloud-gpu/full_runs/s04_pems08_t13_2L_k8_l2gate_s43/0001b243f86125fce057f23756b247d3/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6225402,
+        "sha256": "d6e7a4bd0dac6309c6ea011a55881e5ec02a8ff001ae58f3fd1cc47f7c3a6791"
+      },
+      "PEMS08_s44": {
+        "exp_id": "028-r07_v31_3seed_closure_and_pems04_aug",
+        "task_key": "s05_pems08_t13_2L_k8_l2gate_s44",
+        "path": "experiments/028-r07_v31_3seed_closure_and_pems04_aug/raw_logs/remote_final/cloud-gpu/full_runs/s05_pems08_t13_2L_k8_l2gate_s44/a9d4ba349a2f9435319b16ee049d64eb/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6225402,
+        "sha256": "840d58e11240cc8d6443905869d97976c862a8bea34ca408959a7e05e72c3b98"
+      },
+      "PEMS03_s42": {
+        "exp_id": "025-r07_v31_and_l2_conflict_gate",
+        "task_key": "p03_pems03_t15_7d_k8_l2gate",
+        "path": "experiments/025-r07_v31_and_l2_conflict_gate/raw_logs/remote_final/cloud-gpu/full_runs/p03_pems03_t15_7d_k8_l2gate/06c8b15b068d07cd89e4cfbc094a3661/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "bytes": 6270330,
+        "sha256": "9fd37855ccfb4fb582b267bf90381a6dcd8fd2508b5d35f22bd79b448fc815be"
+      }
+    }
+  },
+  "paper_tables": {
+    "table1_main_results": {
+      "status": "complete",
+      "variant": "FSG-PT v1.0.0 (3L-Lite 306K + K=8 + ConflictGate aug=0.15)",
+      "datasets": {
+        "PEMS03": {
+          "runs": [
+            {
+              "exp_id": "025-r07_v31_and_l2_conflict_gate",
+              "task_key": "p08_pems03_v31_3L_7d_s2_k8_l2gate",
+              "seed": 42,
+              "mae": 13.7242,
+              "rmse": 24.0087,
+              "mape_pct": 13.16
+            },
+            {
+              "exp_id": "028-r07_v31_3seed_closure_and_pems04_aug",
+              "task_key": "s01_pems03_p02_3L_k8_l2gate_s43",
+              "seed": 43,
+              "mae": 13.7524,
+              "rmse": 24.3335,
+              "mape_pct": 13.05
+            },
+            {
+              "exp_id": "028-r07_v31_3seed_closure_and_pems04_aug",
+              "task_key": "s02_pems03_p02_3L_k8_l2gate_s44",
+              "seed": 44,
+              "mae": 13.8016,
+              "rmse": 24.6829,
+              "mape_pct": 13.45
+            }
+          ],
+          "summary": {
+            "n_seeds": 3,
+            "mae_mean": 13.7594,
+            "mae_std": 0.0392,
+            "rmse_mean": 24.3417,
+            "rmse_std": 0.3372,
+            "mape_mean": 13.22,
+            "mape_std": 0.21
+          }
+        },
+        "PEMS04": {
+          "runs": [
+            {
+              "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+              "task_key": "m04_pems04_v31_3L_7d_s2_k8_l2gate",
+              "seed": 42,
+              "mae": 17.5979,
+              "rmse": 29.1889,
+              "mape_pct": 11.96
+            },
+            {
+              "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+              "task_key": "m10_pems04_v31_3L_7d_s2_k8_l2gate_s43",
+              "seed": 43,
+              "mae": 17.5569,
+              "rmse": 29.1039,
+              "mape_pct": 12.0
+            },
+            {
+              "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+              "task_key": "m11_pems04_v31_3L_7d_s2_k8_l2gate_s44",
+              "seed": 44,
+              "mae": 17.5747,
+              "rmse": 29.1167,
+              "mape_pct": 11.92
+            }
+          ],
+          "summary": {
+            "n_seeds": 3,
+            "mae_mean": 17.5765,
+            "mae_std": 0.0206,
+            "rmse_mean": 29.1365,
+            "rmse_std": 0.0458,
+            "mape_mean": 11.96,
+            "mape_std": 0.04
+          }
+        },
+        "PEMS07": {
+          "runs": [
+            {
+              "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+              "task_key": "m08_pems07_v31_3L_7d_s2_k8_l2gate",
+              "seed": 42,
+              "mae": 17.6598,
+              "rmse": 30.9286,
+              "mape_pct": 7.26
+            },
+            {
+              "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+              "task_key": "w2_p07_3L_s43",
+              "seed": 43,
+              "mae": 17.6748,
+              "rmse": 30.9396,
+              "mape_pct": 7.31
+            },
+            {
+              "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+              "task_key": "w2_p07_3L_s44",
+              "seed": 44,
+              "mae": 17.6748,
+              "rmse": 30.9036,
+              "mape_pct": 7.29
+            }
+          ],
+          "summary": {
+            "n_seeds": 3,
+            "mae_mean": 17.6698,
+            "mae_std": 0.0087,
+            "rmse_mean": 30.9239,
+            "rmse_std": 0.0184,
+            "mape_mean": 7.29,
+            "mape_std": 0.03
+          }
+        },
+        "PEMS08": {
+          "runs": [
+            {
+              "exp_id": "025-r07_v31_and_l2_conflict_gate",
+              "task_key": "p06_pems08_v31_3L_s2_k8_l2gate",
+              "seed": 42,
+              "mae": 12.3779,
+              "rmse": 21.9517,
+              "mape_pct": 8.18
+            },
+            {
+              "exp_id": "026-r07_l2gate_v2_and_microtune",
+              "task_key": "q05_pems08_p01_3L_k8_l2gate_s43",
+              "seed": 43,
+              "mae": 12.3818,
+              "rmse": 21.9797,
+              "mape_pct": 8.24
+            },
+            {
+              "exp_id": "026-r07_l2gate_v2_and_microtune",
+              "task_key": "q06_pems08_p01_3L_k8_l2gate_s44",
+              "seed": 44,
+              "mae": 12.374,
+              "rmse": 21.9553,
+              "mape_pct": 8.18
+            }
+          ],
+          "summary": {
+            "n_seeds": 3,
+            "mae_mean": 12.3779,
+            "mae_std": 0.0039,
+            "rmse_mean": 21.9622,
+            "rmse_std": 0.0152,
+            "mape_mean": 8.2,
+            "mape_std": 0.03
+          }
+        }
+      }
+    },
+    "table2_ablations": {
+      "status": "complete",
+      "runs": [
+        {
+          "role": "NoPretrain_bs8",
+          "dataset": "PEMS08",
+          "exp_id": "020-r07_cloud_full_benchmark",
+          "task_key": "pems08_nopretrain_gwnet_200ep",
+          "mae": 12.9114,
+          "rmse": 22.6902,
+          "mape_pct": 8.61
+        },
+        {
+          "role": "NoPretrain_bs8",
+          "dataset": "PEMS03",
+          "exp_id": "020-r07_cloud_full_benchmark",
+          "task_key": "pems03_nopretrain_gwnet_200ep",
+          "mae": 13.9404,
+          "rmse": 24.7279,
+          "mape_pct": 13.49
+        },
+        {
+          "role": "NoPretrain_bs8",
+          "dataset": "PEMS04",
+          "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+          "task_key": "m02_pems04_nopretrain_bs8",
+          "mae": 18.1886,
+          "rmse": 29.8922,
+          "mape_pct": 12.75
+        },
+        {
+          "role": "NoPretrain_bs8",
+          "dataset": "PEMS07",
+          "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+          "task_key": "m06_pems07_nopretrain_bs8",
+          "mae": 18.5299,
+          "rmse": 32.0208,
+          "mape_pct": 7.63
+        },
+        {
+          "role": "NoPretrain_bs32",
+          "dataset": "PEMS08",
+          "exp_id": "021-r07_stage2_detox",
+          "task_key": "pems08_nopretrain_gwnet_bs32_200ep",
+          "mae": 12.9995,
+          "rmse": 22.6528,
+          "mape_pct": 8.63
+        },
+        {
+          "role": "NoPretrain_bs32",
+          "dataset": "PEMS03",
+          "exp_id": "023-r07_v3_tree_overnight",
+          "task_key": "t12_pems03_nopretrain_s2_bs32",
+          "mae": 14.3094,
+          "rmse": 24.9225,
+          "mape_pct": 13.85
+        },
+        {
+          "role": "NoPretrain_bs32",
+          "dataset": "PEMS04",
+          "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+          "task_key": "m09_pems04_nopretrain_bs32",
+          "mae": 18.3705,
+          "rmse": 29.9798,
+          "mape_pct": 12.93
+        },
+        {
+          "role": "NoPretrain_bs32",
+          "dataset": "PEMS07",
+          "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+          "task_key": "m12_pems07_nopretrain_bs32",
+          "mae": 18.5489,
+          "rmse": 31.9566,
+          "mape_pct": 7.67
+        },
+        {
+          "role": "wo_K8_and_L2Gate",
+          "dataset": "PEMS08",
+          "exp_id": "025-r07_v31_and_l2_conflict_gate",
+          "task_key": "p10_pems08_v31_3L_s2_nodrop",
+          "mae": 12.5594,
+          "rmse": 22.2609,
+          "mape_pct": 8.4
+        },
+        {
+          "role": "wo_K8_and_L2Gate",
+          "dataset": "PEMS03",
+          "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+          "task_key": "w1_p03_1rep_nogate",
+          "mae": 14.2725,
+          "rmse": 25.2178,
+          "mape_pct": 14.16
+        },
+        {
+          "role": "wo_K8_and_L2Gate",
+          "dataset": "PEMS04",
+          "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+          "task_key": "w1_p04_1rep_nogate",
+          "mae": 17.7689,
+          "rmse": 29.4578,
+          "mape_pct": 11.94
+        },
+        {
+          "role": "wo_K8_and_L2Gate",
+          "dataset": "PEMS07",
+          "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+          "task_key": "w1_p07_1rep_nogate",
+          "mae": 17.6421,
+          "rmse": 30.9546,
+          "mape_pct": 7.28
+        },
+        {
+          "role": "wo_L2Gate_Layer1_only",
+          "dataset": "PEMS08",
+          "exp_id": "025-r07_v31_and_l2_conflict_gate",
+          "task_key": "p05_pems08_v31_3L_s2_k8",
+          "mae": 12.3867,
+          "rmse": 22.0309,
+          "mape_pct": 8.22
+        },
+        {
+          "role": "wo_L2Gate_Layer1_only",
+          "dataset": "PEMS03",
+          "exp_id": "025-r07_v31_and_l2_conflict_gate",
+          "task_key": "p07_pems03_v31_3L_7d_s2_k8",
+          "mae": 14.1253,
+          "rmse": 25.004,
+          "mape_pct": 13.83
+        },
+        {
+          "role": "wo_L2Gate_Layer1_only",
+          "dataset": "PEMS04",
+          "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+          "task_key": "m03_pems04_v31_3L_7d_s2_k8",
+          "mae": 17.541,
+          "rmse": 29.2416,
+          "mape_pct": 11.96
+        },
+        {
+          "role": "wo_L2Gate_Layer1_only",
+          "dataset": "PEMS07",
+          "exp_id": "027-r07_v31_pems04_pems07_v1_baseline",
+          "task_key": "m07_pems07_v31_3L_7d_s2_k8",
+          "mae": 17.6654,
+          "rmse": 30.9426,
+          "mape_pct": 7.27
+        },
+        {
+          "role": "wo_MismatchAug_3L",
+          "dataset": "PEMS03",
+          "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+          "task_key": "w1_p03_noaug_3L",
+          "mae": 14.1194,
+          "rmse": 25.2035,
+          "mape_pct": 13.76
+        },
+        {
+          "role": "wo_MismatchAug_3L",
+          "dataset": "PEMS04",
+          "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+          "task_key": "w1_p04_noaug_3L",
+          "mae": 17.5597,
+          "rmse": 29.228,
+          "mape_pct": 11.88
+        },
+        {
+          "role": "wo_MismatchAug_3L",
+          "dataset": "PEMS07",
+          "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+          "task_key": "w1_p07_noaug_3L",
+          "mae": 17.6746,
+          "rmse": 30.9625,
+          "mape_pct": 7.28
+        },
+        {
+          "role": "wo_MismatchAug_3L",
+          "dataset": "PEMS08",
+          "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+          "task_key": "w1_p08_noaug_3L",
+          "mae": 12.3949,
+          "rmse": 22.0266,
+          "mape_pct": 8.25
+        },
+        {
+          "role": "wo_MismatchAug_2L",
+          "dataset": "PEMS03",
+          "exp_id": "025-r07_v31_and_l2_conflict_gate",
+          "task_key": "p09_pems03_t15_7d_k8_l2gate_noaug",
+          "mae": 14.0192,
+          "rmse": 25.0758,
+          "mape_pct": 14.18
+        },
+        {
+          "role": "aug_0.25",
+          "dataset": "PEMS03",
+          "exp_id": "026-r07_l2gate_v2_and_microtune",
+          "task_key": "q02_pems03_p02_3L_k8_l2gate_aug025",
+          "mae": 13.7836,
+          "rmse": 24.5175,
+          "mape_pct": 13.21
+        },
+        {
+          "role": "aug_0.05",
+          "dataset": "PEMS04",
+          "exp_id": "028-r07_v31_3seed_closure_and_pems04_aug",
+          "task_key": "s03_pems04_m01_3L_k8_l2gate_aug005",
+          "mae": 17.5707,
+          "rmse": 29.2048,
+          "mape_pct": 11.94
+        },
+        {
+          "role": "scalar_gate_shared_v2",
+          "dataset": "PEMS03",
+          "exp_id": "026-r07_l2gate_v2_and_microtune",
+          "task_key": "q01_pems03_p02_3L_k8_l2gate_v2",
+          "mae": 13.8851,
+          "rmse": 24.5443,
+          "mape_pct": 13.53
+        },
+        {
+          "role": "scalar_gate_shared_v2",
+          "dataset": "PEMS04",
+          "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+          "task_key": "w1_p04_scalar_gate_3L",
+          "mae": 17.5826,
+          "rmse": 29.1626,
+          "mape_pct": 11.97
+        },
+        {
+          "role": "scalar_gate_shared_v2",
+          "dataset": "PEMS07",
+          "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+          "task_key": "w1_p07_scalar_gate_3L",
+          "mae": 17.6825,
+          "rmse": 30.9285,
+          "mape_pct": 7.29
+        },
+        {
+          "role": "scalar_gate_shared_v2",
+          "dataset": "PEMS08",
+          "exp_id": "026-r07_l2gate_v2_and_microtune",
+          "task_key": "q03_pems08_p01_3L_k8_l2gate_v2",
+          "mae": 12.4233,
+          "rmse": 22.0081,
+          "mape_pct": 8.18
+        },
+        {
+          "role": "bs8_dop_legacy_align",
+          "dataset": "PEMS04",
+          "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+          "task_key": "w2_p04_bs8_l2gate",
+          "mae": 17.5968,
+          "rmse": 29.1878,
+          "mape_pct": 11.87
+        },
+        {
+          "role": "v1_lite_2L_s42",
+          "dataset": "PEMS03",
+          "exp_id": "025-r07_v31_and_l2_conflict_gate",
+          "task_key": "p03_pems03_t15_7d_k8_l2gate",
+          "mae": 13.6825,
+          "rmse": 24.4059,
+          "mape_pct": 13.42
+        },
+        {
+          "role": "v1_lite_2L_s42",
+          "dataset": "PEMS08",
+          "exp_id": "025-r07_v31_and_l2_conflict_gate",
+          "task_key": "p04_pems08_t13_s1_k8_l2gate",
+          "mae": 12.3446,
+          "rmse": 21.8956,
+          "mape_pct": 8.19
+        },
+        {
+          "role": "v1_lite_2L_s43",
+          "dataset": "PEMS08",
+          "exp_id": "028-r07_v31_3seed_closure_and_pems04_aug",
+          "task_key": "s04_pems08_t13_2L_k8_l2gate_s43",
+          "mae": 12.3537,
+          "rmse": 21.8582,
+          "mape_pct": 8.18
+        },
+        {
+          "role": "v1_lite_2L_s44",
+          "dataset": "PEMS08",
+          "exp_id": "028-r07_v31_3seed_closure_and_pems04_aug",
+          "task_key": "s05_pems08_t13_2L_k8_l2gate_s44",
+          "mae": 12.3551,
+          "rmse": 21.8805,
+          "mape_pct": 8.17
+        }
+      ]
+    },
+    "table4_multi_backbone": {
+      "status": "running_exp030",
+      "exp_id": "030-fsgpt_v1_table4_multi_backbone",
+      "reusable_stage1_ckpts": [
+        "PEMS08",
+        "PEMS04"
+      ],
+      "planned_backbones": [
+        "STGCN",
+        "MTGNN",
+        "STID",
+        "UFGTimePlus",
+        "DLinear"
+      ]
+    },
+    "table5_cross_city_zero_shot": {
+      "status": "complete",
+      "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+      "source_city": "PEMS07",
+      "target_cities": [
+        "PEMS03",
+        "PEMS04",
+        "PEMS08"
+      ],
+      "cli_flag": "--allow-cross-city-load",
+      "protocol1_runs": [
+        {
+          "direction": "PEMS07->PEMS03",
+          "task_key": "w2_cc_p07_to_p03",
+          "mae": 13.8699,
+          "rmse": 25.087,
+          "mape_pct": 13.14
+        },
+        {
+          "direction": "PEMS07->PEMS04",
+          "task_key": "w2_cc_p07_to_p04",
+          "mae": 17.871,
+          "rmse": 29.4668,
+          "mape_pct": 12.22
+        },
+        {
+          "direction": "PEMS07->PEMS08",
+          "task_key": "w2_cc_p07_to_p08",
+          "mae": 12.8206,
+          "rmse": 22.5519,
+          "mape_pct": 8.42
+        }
+      ],
+      "protocol2_zeroshot_prior": {
+        "PEMS03": {
+          "target_zscore_mae": 17.3886,
+          "window_revin_mae": 17.4486
+        },
+        "PEMS04": {
+          "target_zscore_mae": 19.7086,
+          "window_revin_mae": 19.6135
+        },
+        "PEMS08": {
+          "target_zscore_mae": 18.8903,
+          "window_revin_mae": 18.8896
+        }
+      }
+    },
+    "table6_efficiency_benchmark": {
+      "status": "complete",
+      "exp_id": "029-fsgpt_v1_paper_gaps_and_ablations",
+      "same_gpu_evidence": "experiments/029-fsgpt_v1_paper_gaps_and_ablations/parsed_data/gap3_efficiency_table.csv",
+      "scaling_evidence": "experiments/019-r07_stage1_pretrain_race/3_report.md"
+    }
+  },
+  "experiment_classification": {
+    "v0_exploration": [
+      "018-causal_spectral_framelet_pretrain_probe",
+      "019-r07_stage1_pretrain_race",
+      "020-r07_cloud_full_benchmark",
+      "021-r07_stage2_detox",
+      "022-r07_v3_dual_track_screen",
+      "023-r07_v3_tree_overnight",
+      "024-r07_v3_lag167_rescue"
+    ],
+    "v1_main_and_3seed": [
+      "025-r07_v31_and_l2_conflict_gate",
+      "026-r07_l2gate_v2_and_microtune",
+      "027-r07_v31_pems04_pems07_v1_baseline",
+      "028-r07_v31_3seed_closure_and_pems04_aug",
+      "029-fsgpt_v1_paper_gaps_and_ablations"
+    ],
+    "known_boundaries_deferred_to_v1_1": [
+      "protocol-guard: his_gate boundary discrepancy d_his_c stays in 0.072-0.090 (g_his ~ 0.999) on real holidays; cross-branch conflict coupling deferred to v1.1.",
+      "protocol-guard (updated by Exp 029 w2_p04_bs8_l2gate): PEMS04 bs=8 under dop_legacy yields 17.5968/29.1878/11.87% (MAPE -0.09%, steady -0.03, drift -0.15, but LR decays 32x by Ep 72 before 12-step curriculum finishes, starving Day2/9 gating); testing bs=8 with delayed LR decay (bs32_step) deferred to v1.1."
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+record_type,task_key,dataset,model,precision,used_length,stride,batch_size,epochs,seed,best_val_epoch,best_val_MAE,test_MAE_f64,test_RMSE_f64,test_MAPE_pct_f64,slice_detail,ms_per_step,peak_alloc_mib,matched_fp32_epochs,status
+augmix_ablation,t05_p03_fsgpt_augmix_33_33_33,PEMS03,FSG-PT-3L-33.3/33.3/33.3,BF16-S1/FP32-S2,2016,5,32,200,42,200,12.9218,13.8011,24.5899,13.36,TG=18.0677; Normal14d=12.9569; Drift23=12.8116,,1396,,valid_completed
+augmix_ablation,t06_p03_fsgpt_augmix_100_0_0,PEMS03,FSG-PT-3L-100/0/0,BF16-S1/FP32-S2,2016,5,32,200,42,200,12.881,13.6763,24.3396,13.12,TG=16.9575; Normal14d=12.9744; Drift23=12.8234,,1396,,valid_completed
+augmix_ablation,t07_p08_fsgpt_augmix_33_33_33,PEMS08,FSG-PT-3L-33.3/33.3/33.3,BF16-S1/FP32-S2,2016,1,32,200,42,196,12.7238,12.382,21.9699,8.2,Stable=12.9140; Drift16=7.2315,,697,,valid_completed
+fp32_probe,probe_p08_dop_opt_fp32,PEMS08,DoP_Opt_S1,FP32,2016,1,8,10_steps,42,,,,,,397.1ms/step (432.1s tr + 51.8s va),397.1,6864,31,trainable_fp32_probe
+fp32_probe,probe_p08_dop_opt_bf16,PEMS08,DoP_Opt_S1,BF16,2016,1,8,10_steps,42,,,,,,"Diverged Ep 12 (rc=43, val=142.57 vs best 40.44 @ Ep 2)",193.3,4486,,non_trainable_bf16
+fp32_probe,probe_p03_dop_opt_fp32,PEMS03,DoP_Opt_S1,FP32,2016,5,4,10_steps,42,,,,,,417.1ms/step (286.1s tr + 161.6s va),417.1,7215,43,trainable_fp32_probe
+fp32_probe,probe_p03_dop_opt_bf16,PEMS03,DoP_Opt_S1,BF16,2016,5,4,10_steps,42,,,,,,"Diverged Ep 12 (rc=43, val=104.41 vs best 19.37 @ Ep 1)",204.5,4706,,non_trainable_bf16
+fp32_probe,probe_p04_dop_opt_fp32,PEMS04,DoP_Opt_S1,FP32,2016,1,4,10_steps,42,,,,,,359.2ms/step (734.5s tr + 90.2s va),359.2,6197,31,trainable_fp32_probe
+fp32_probe,probe_p04_dop_opt_bf16,PEMS04,DoP_Opt_S1,BF16,2016,1,4,10_steps,42,,,,,,"Silent rank-1 collapse at Ep 1 (eff_rank=1.194, pc1=97.35%, val frozen 126.88; t09 invalid)",176.6,4060,,non_trainable_bf16
+matched_compute_fp32,t01_p08_dop_opt_s1_31ep_fp32_L2016,PEMS08,DoP_Opt_S1,FP32,2016,1,8,31,42,31,13.1466,13.2855,23.2776,9.67,wall=4.60h (tr=4.01h); eff_rank=10.16; pc1=48.35%,,6951,31,valid_completed
+matched_compute_fp32,t02_p08_dop_opt_s2_k8_bs32,PEMS08,DoP_Opt_S2_K8,FP32,2016,1,32,200,42,195,12.7627,12.3856,22.1226,8.22,wall=1.66h (+cache 22.0m); Stable=12.9453; Drift16=6.9678; h12=13.1838,,639,,valid_completed
+matched_compute_fp32,t03_p03_dop_opt_s1_43ep_fp32_L2016_s5,PEMS03,DoP_Opt_S1,FP32,2016,5,4,43,42,37,13.268,14.4105,24.8313,14.71,wall=6.30h (tr=3.75h); eff_rank=4.104; pc1=74.1%,,7303,43,valid_completed
+matched_compute_fp32,t04_p03_dop_opt_s2_k8_bs32,PEMS03,DoP_Opt_S2_K8,FP32,2016,5,32,200,42,199,12.9812,14.0061,24.5487,13.62,wall=4.64h (+cache 74.2m); TG=18.3428; Normal14d=13.1290; Drift23=12.7558; h12=15.6120,,1273,,valid_completed

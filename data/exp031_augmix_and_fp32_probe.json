@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-22T17:35:00+08:00",
+  "source_experiment": "031-bdeim2026_rebuttal_matched_compute_and_augmix",
+  "code_commit": "b7b73112f217756760e5d2ef97efaa054af622fd",
+  "base_model_commit": "27b36c51761208c5735221a60a41591a7a31b8c8",
+  "precision_verification": {
+    "evaluator": "IEEE-754 float64, null_val=0.0",
+    "max_abs_diff_vs_f32": {
+      "MAE": 4.85e-07,
+      "RMSE": 2.03e-06,
+      "MAPE_pct": 1.18e-06
+    }
+  },
+  "augmix_ablation_s42": {
+    "t05_p03_33_33_33": {
+      "dataset": "PEMS03",
+      "conflict_aug_mix": [
+        0.3333,
+        0.3333,
+        0.3334
+      ],
+      "effective_xper_mismatch_pct": 10.0,
+      "best_val_epoch": 200,
+      "best_val_MAE": 12.9218,
+      "last20_val_std": 0.0115,
+      "test_MAE": 13.8011,
+      "test_RMSE": 24.5899,
+      "test_MAPE_pct": 13.36,
+      "horizons_MAE": {
+        "H3": 12.78,
+        "H6": 13.88,
+        "H12": 15.32
+      },
+      "slices": {
+        "thanksgiving_day9_10_MAE": 18.0677,
+        "normal_14d_MAE": 12.9569,
+        "drift23_MAE": 12.8116,
+        "sensor_160_MAE": 70.63
+      }
+    },
+    "t06_p03_100_0_0": {
+      "dataset": "PEMS03",
+      "conflict_aug_mix": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "effective_xper_mismatch_pct": 15.0,
+      "best_val_epoch": 200,
+      "best_val_MAE": 12.881,
+      "last20_val_std": 0.0084,
+      "test_MAE": 13.6763,
+      "test_RMSE": 24.3396,
+      "test_MAPE_pct": 13.12,
+      "horizons_MAE": {
+        "H3": 12.74,
+        "H6": 13.75,
+        "H12": 15.09
+      },
+      "slices": {
+        "thanksgiving_day9_10_MAE": 16.9574,
+        "normal_14d_MAE": 12.9744,
+        "drift23_MAE": 12.8234,
+        "sensor_160_MAE": 70.09
+      }
+    },
+    "t07_p08_33_33_33": {
+      "dataset": "PEMS08",
+      "conflict_aug_mix": [
+        0.3333,
+        0.3333,
+        0.3334
+      ],
+      "effective_xper_mismatch_pct": 10.0,
+      "best_val_epoch": 196,
+      "best_val_MAE": 12.7238,
+      "last20_val_std": 0.0063,
+      "test_MAE": 12.382,
+      "test_RMSE": 21.9699,
+      "test_MAPE_pct": 8.2,
+      "horizons_MAE": {
+        "H3": 11.84,
+        "H6": 12.42,
+        "H12": 13.24
+      },
+      "slices": {
+        "stable_MAE": 12.914,
+        "drift16_MAE": 7.2315
+      }
+    }
+  },
+  "rtx3060_fp32_vs_bf16_probe": {
+    "hardware": "NVIDIA GeForce RTX 3060 12GB",
+    "used_length": 2016,
+    "bf16_dop_opt_stability_finding": "3/3 BF16 DoP_Opt Stage-1 runs at L=2016 failed or collapsed (P08/P03 diverged at Ep 12 rc=43; P04 silently collapsed at Ep 1 to effective_rank=1.194, pc1_var=97.35%) due to Post-LN layers without QK-Norm/warmup; FP32 is required for stable DoP_Opt training, whereas Pre-LN/QK-Norm FSG-PT 3L trains stably in BF16.",
+    "cities": {
+      "PEMS08": {
+        "batch_size": 8,
+        "stride": 1,
+        "dop_opt_bf16_non_trainable": {
+          "ms_per_step": 193.3,
+          "peak_alloc_mib": 4486,
+          "peak_res_mib": 4998
+        },
+        "dop_opt_fp32_trainable": {
+          "ms_per_step": 397.1,
+          "peak_alloc_mib": 6864,
+          "peak_res_mib": 7260,
+          "train_s_per_ep": 432.1,
+          "val_s_per_ep": 51.8,
+          "matched_fp32_epochs": 31
+        },
+        "fsgpt_3l_bf16_trainable": {
+          "ms_per_step": 305.3,
+          "peak_alloc_mib": 5462,
+          "peak_res_mib": 6212,
+          "train_s_per_ep": 332.2,
+          "actual_40ep_wall_h": 4.64
+        },
+        "fsgpt_vs_fp32_dop_opt": {
+          "step_speedup_x": 1.3,
+          "train_vram_saving_pct": 20.4
+        }
+      },
+      "PEMS03": {
+        "batch_size": 4,
+        "stride": 5,
+        "dop_opt_bf16_non_trainable": {
+          "ms_per_step": 204.5,
+          "peak_alloc_mib": 4706,
+          "peak_res_mib": 5132
+        },
+        "dop_opt_fp32_trainable": {
+          "ms_per_step": 417.1,
+          "peak_alloc_mib": 7215,
+          "peak_res_mib": 7718,
+          "train_s_per_ep": 286.1,
+          "val_s_per_ep": 161.6,
+          "matched_fp32_epochs": 43
+        },
+        "fsgpt_3l_bf16_trainable": {
+          "ms_per_step": 323.0,
+          "peak_alloc_mib": 5736,
+          "peak_res_mib": 6720,
+          "train_s_per_ep": 221.6,
+          "actual_55ep_wall_h": 4.23
+        },
+        "fsgpt_vs_fp32_dop_opt": {
+          "step_speedup_x": 1.29,
+          "train_vram_saving_pct": 20.5
+        }
+      },
+      "PEMS04": {
+        "batch_size": 4,
+        "stride": 1,
+        "dop_opt_bf16_non_trainable": {
+          "ms_per_step": 176.6,
+          "peak_alloc_mib": 4060,
+          "peak_res_mib": 4374
+        },
+        "dop_opt_fp32_trainable": {
+          "ms_per_step": 359.2,
+          "peak_alloc_mib": 6197,
+          "peak_res_mib": 6610,
+          "train_s_per_ep": 734.5,
+          "val_s_per_ep": 90.2,
+          "matched_fp32_epochs": 31
+        },
+        "fsgpt_3l_bf16_trainable": {
+          "ms_per_step": 277.7,
+          "peak_alloc_mib": 4957,
+          "peak_res_mib": 5616,
+          "train_s_per_ep": 567.8,
+          "actual_40ep_wall_h": 8.03
+        },
+        "fsgpt_vs_fp32_dop_opt": {
+          "step_speedup_x": 1.29,
+          "train_vram_saving_pct": 20.0
+        }
+      }
+    }
+  },
+  "pending_fp32_matched_compute_tasks": [
+    "t01_p08_dop_opt_s1_31ep_fp32",
+    "t02_p08_dop_opt_s2_k8_bs32",
+    "t03_p03_dop_opt_s1_43ep_fp32_s5",
+    "t04_p03_dop_opt_s2_k8_bs32"
+  ],
+  "generated_at": "2026-12-23T10:36:00+08:00",
+  "status": "completed_8_of_8_verified",
+  "fp32_matched_compute_runs": [
+    {
+      "task_key": "t01_p08_dop_opt_s1_31ep_fp32_L2016",
+      "dataset": "PEMS08",
+      "stage": "pretrain",
+      "arch": "dop_opt",
+      "precision": "FP32",
+      "used_length": 2016,
+      "epochs": 31,
+      "batch_size": 8,
+      "train_stride": 1,
+      "seed": 42,
+      "params": 479724,
+      "wall_s": 16553.446,
+      "wall_h": 4.6,
+      "train_h": 4.01,
+      "val_h": 0.57,
+      "cache_extract_sec": null,
+      "peak_allocated_mib": 6950.91,
+      "peak_reserved_mib": 7628.0,
+      "best_val_epoch": 31,
+      "best_val_MAE": 13.1466,
+      "runner_test_overall": {
+        "MAE": 13.285468222146898,
+        "RMSE": 23.277629542794173,
+        "MAPE": 0.09671406614766731
+      },
+      "diagnostics": {
+        "model": "DoPOptPretrainCore",
+        "h_last_rank_stats": {
+          "effective_rank": 10.16,
+          "pc1_var_pct": 48.35,
+          "top2_ch_energy_pct": 38.61,
+          "kurtosis": 16.17
+        },
+        "params": 479724
+      },
+      "ckpt_check": {
+        "rel_path": "t01_p08_dop_opt_s1_31ep_fp32_L2016/b0700a9792741d9af779f37960c2f1eb/R07PretrainForForecasting_best_val_MAE.pt",
+        "size_bytes": 5834886,
+        "num_tensors": 63,
+        "nonfinite_tensors": 0,
+        "sha256": "84b36343681d20810499794aa50c2415ca76823b126ecba951d87aea43d5dc16"
+      }
+    },
+    {
+      "task_key": "t02_p08_dop_opt_s2_k8_bs32",
+      "dataset": "PEMS08",
+      "stage": "forecast",
+      "arch": "dop_opt",
+      "precision": "FP32",
+      "used_length": 2016,
+      "epochs": 200,
+      "batch_size": 32,
+      "train_stride": null,
+      "seed": 42,
+      "params": null,
+      "wall_s": 5964.894,
+      "wall_h": 1.66,
+      "train_h": 1.39,
+      "val_h": 0.27,
+      "cache_extract_sec": 1322.93,
+      "peak_allocated_mib": 638.68,
+      "peak_reserved_mib": 796.0,
+      "best_val_epoch": 195,
+      "best_val_MAE": 12.7627,
+      "runner_test_overall": {
+        "MAE": 12.385598768502469,
+        "RMSE": 22.12260248328119,
+        "MAPE": 0.08223418674761647
+      },
+      "diagnostics": null,
+      "ckpt_check": {
+        "rel_path": "t02_p08_dop_opt_s2_k8_bs32/c6fefaf1d7ea8b8a11b24a6ecfc7cb38/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "size_bytes": 6191162,
+        "num_tensors": 136,
+        "nonfinite_tensors": 0,
+        "sha256": "ff22af8c4c4426d216670b80ac9cd485bb37e2e9849c861c40ede1e016572fe3"
+      },
+      "prediction_sha256": "5c386a3d2acab50a47336d5dca8fc9528816598c4d340336c3ad90724f738501",
+      "prediction_shape": [
+        3566,
+        12,
+        170
+      ],
+      "prediction_all_finite": true,
+      "float64_eval": {
+        "overall": {
+          "MAE": 12.385598,
+          "RMSE": 22.122602,
+          "MAPE_pct": 8.2234,
+          "valid_entries": 7250061
+        },
+        "horizon_1": {
+          "MAE": 11.085732,
+          "RMSE": 18.827304,
+          "MAPE_pct": 7.3542,
+          "valid_entries": 604174
+        },
+        "horizon_3": {
+          "MAE": 11.871686,
+          "RMSE": 20.838317,
+          "MAPE_pct": 7.7966,
+          "valid_entries": 604174
+        },
+        "horizon_6": {
+          "MAE": 12.45802,
+          "RMSE": 22.35701,
+          "MAPE_pct": 8.2293,
+          "valid_entries": 604172
+        },
+        "horizon_12": {
+          "MAE": 13.183801,
+          "RMSE": 23.774296,
+          "MAPE_pct": 8.8442,
+          "valid_entries": 604167
+        }
+      },
+      "f64_vs_runner_diff": {
+        "MAE": 7.685024687731357e-07,
+        "RMSE": 4.832811910659984e-07,
+        "MAPE_pct": 1.867476164640891e-05
+      },
+      "n_drift_nodes": 16,
+      "stable_MAE_f64": 12.945263,
+      "drift_MAE_f64": 6.967821
+    },
+    {
+      "task_key": "t03_p03_dop_opt_s1_43ep_fp32_L2016_s5",
+      "dataset": "PEMS03",
+      "stage": "pretrain",
+      "arch": "dop_opt",
+      "precision": "FP32",
+      "used_length": 2016,
+      "epochs": 43,
+      "batch_size": 4,
+      "train_stride": 5,
+      "seed": 42,
+      "params": 479724,
+      "wall_s": 22675.674,
+      "wall_h": 6.3,
+      "train_h": 3.75,
+      "val_h": 2.49,
+      "cache_extract_sec": null,
+      "peak_allocated_mib": 7303.39,
+      "peak_reserved_mib": 7672.0,
+      "best_val_epoch": 37,
+      "best_val_MAE": 13.268,
+      "runner_test_overall": {
+        "MAE": 14.410494986017502,
+        "RMSE": 24.831312910097903,
+        "MAPE": 0.14711388634800163
+      },
+      "diagnostics": {
+        "model": "DoPOptPretrainCore",
+        "h_last_rank_stats": {
+          "effective_rank": 4.104,
+          "pc1_var_pct": 74.1,
+          "top2_ch_energy_pct": 21.35,
+          "kurtosis": 11.57
+        },
+        "params": 479724
+      },
+      "ckpt_check": {
+        "rel_path": "t03_p03_dop_opt_s1_43ep_fp32_L2016_s5/f50c8d38852c809832d29afcacfa5dc5/R07PretrainForForecasting_best_val_MAE.pt",
+        "size_bytes": 5840902,
+        "num_tensors": 63,
+        "nonfinite_tensors": 0,
+        "sha256": "49a32622200ead1c643aedd1b5bf2fa9f9edc67a7fedc944d0ac8545fdd064ab"
+      }
+    },
+    {
+      "task_key": "t04_p03_dop_opt_s2_k8_bs32",
+      "dataset": "PEMS03",
+      "stage": "forecast",
+      "arch": "dop_opt",
+      "precision": "FP32",
+      "used_length": 2016,
+      "epochs": 200,
+      "batch_size": 32,
+      "train_stride": null,
+      "seed": 42,
+      "params": null,
+      "wall_s": 16706.019,
+      "wall_h": 4.64,
+      "train_h": 3.99,
+      "val_h": 0.65,
+      "cache_extract_sec": 4450.14,
+      "peak_allocated_mib": 1272.81,
+      "peak_reserved_mib": 1694.0,
+      "best_val_epoch": 199,
+      "best_val_MAE": 12.9812,
+      "runner_test_overall": {
+        "MAE": 14.006073978743531,
+        "RMSE": 24.54871617465803,
+        "MAPE": 0.1361845551125632
+      },
+      "diagnostics": null,
+      "ckpt_check": {
+        "rel_path": "t04_p03_dop_opt_s2_k8_bs32/8a0579a21ae62a191db10df5c53deae8/R07CachedForecastForForecasting_best_val_MAE.pt",
+        "size_bytes": 6236090,
+        "num_tensors": 136,
+        "nonfinite_tensors": 0,
+        "sha256": "a824be6f987b165b10e1e7e229f79b0bb0ab071ffc5f37005d3949d8a2e5c2fc"
+      },
+      "prediction_sha256": "d027e35890f795f0c3e29b0a4ee9eec136d8edad66c424ae6e9795be0d8cc4df",
+      "prediction_shape": [
+        5237,
+        12,
+        358
+      ],
+      "prediction_all_finite": true,
+      "float64_eval": {
+        "overall": {
+          "MAE": 14.006074,
+          "RMSE": 24.548716,
+          "MAPE_pct": 13.6184,
+          "valid_entries": 22333228
+        },
+        "horizon_1": {
+          "MAE": 11.601037,
+          "RMSE": 19.705745,
+          "MAPE_pct": 11.5364,
+          "valid_entries": 1861103
+        },
+        "horizon_3": {
+          "MAE": 12.986095,
+          "RMSE": 22.545565,
+          "MAPE_pct": 12.5396,
+          "valid_entries": 1861103
+        },
+        "horizon_6": {
+          "MAE": 14.05092,
+          "RMSE": 24.603549,
+          "MAPE_pct": 13.614,
+          "valid_entries": 1861103
+        },
+        "horizon_12": {
+          "MAE": 15.611978,
+          "RMSE": 27.398293,
+          "MAPE_pct": 15.218,
+          "valid_entries": 1861100
+        }
+      },
+      "f64_vs_runner_diff": {
+        "MAE": 2.125646858530672e-08,
+        "RMSE": 1.746580302608436e-07,
+        "MAPE_pct": 5.5511256320528446e-05
+      },
+      "n_drift_nodes": 23,
+      "stable_MAE_f64": 14.091797,
+      "drift_MAE_f64": 12.755829,
+      "pems03_thanksgiving_day9_10": {
+        "MAE": 18.342757,
+        "RMSE": 36.480995,
+        "MAPE_pct": 25.3374,
+        "valid_entries": 2455938
+      },
+      "pems03_normal_14d": {
+        "MAE": 13.129007,
+        "RMSE": 21.347173,
+        "MAPE_pct": 11.889,
+        "valid_entries": 17420892
+      },
+      "pems03_sensor160_MAE": 67.863056
+    }
+  ]
+}

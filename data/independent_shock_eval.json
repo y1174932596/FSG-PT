@@ -1,0 +1,1082 @@
+{
+  "dataset": "PEMS08",
+  "dataset_year": "2016 (Jul-Aug, zero real holidays)",
+  "scaler_mean": 229.6765,
+  "scaler_std": 145.6393,
+  "episodes": [
+    {
+      "episode": "Clean_PEMS08_Baseline",
+      "num_windows": 714,
+      "d_per_city_mean": 0.1586,
+      "models": {
+        "K8_NoGate": {
+          "overall": {
+            "MAE": 12.398784,
+            "RMSE": 22.089702,
+            "MAPE_pct": 8.2275
+          }
+        },
+        "wo_Aug_3L": {
+          "overall": {
+            "MAE": 12.408229,
+            "RMSE": 22.091053,
+            "MAPE_pct": 8.261
+          },
+          "g_per_mean": 0.9916
+        },
+        "FSGPT_3L_s42": {
+          "overall": {
+            "MAE": 12.389501,
+            "RMSE": 22.014064,
+            "MAPE_pct": 8.1816
+          },
+          "g_per_mean": 0.9899
+        },
+        "FSGPT_3L_s43": {
+          "overall": {
+            "MAE": 12.392408,
+            "RMSE": 22.043535,
+            "MAPE_pct": 8.2458
+          },
+          "g_per_mean": 0.9894
+        },
+        "FSGPT_3L_s44": {
+          "overall": {
+            "MAE": 12.3862,
+            "RMSE": 22.031138,
+            "MAPE_pct": 8.176
+          },
+          "g_per_mean": 0.9901
+        }
+      },
+      "fsgpt_3seed_overall_MAE": {
+        "n": 3,
+        "mean": 12.3894,
+        "std": 0.0031,
+        "min": 12.3862,
+        "max": 12.3924,
+        "values": [
+          12.3895,
+          12.3924,
+          12.3862
+        ],
+        "fmt": "12.3894 ± 0.0031"
+      },
+      "fsgpt_3seed_overall_RMSE": {
+        "n": 3,
+        "mean": 22.0296,
+        "std": 0.0148,
+        "min": 22.0141,
+        "max": 22.0435,
+        "values": [
+          22.0141,
+          22.0435,
+          22.0311
+        ],
+        "fmt": "22.0296 ± 0.0148"
+      },
+      "delta_vs_K8_NoGate": {
+        "n": 3,
+        "mean": -0.0094,
+        "std": 0.0031,
+        "min": -0.0126,
+        "max": -0.0064,
+        "values": [
+          -0.0093,
+          -0.0064,
+          -0.0126
+        ],
+        "fmt": "-0.0094 ± 0.0031"
+      },
+      "delta_vs_wo_Aug": {
+        "n": 3,
+        "mean": -0.0189,
+        "std": 0.0031,
+        "min": -0.022,
+        "max": -0.0158,
+        "values": [
+          -0.0187,
+          -0.0158,
+          -0.022
+        ],
+        "fmt": "-0.0189 ± 0.0031"
+      },
+      "fsgpt_3seed_g_per": {
+        "n": 3,
+        "mean": 0.9898,
+        "std": 0.0004,
+        "min": 0.9894,
+        "max": 0.9901,
+        "values": [
+          0.9899,
+          0.9894,
+          0.9901
+        ],
+        "fmt": "0.9898 ± 0.0004"
+      }
+    },
+    {
+      "episode": "Holiday_Collapse_minus50pct",
+      "num_windows": 714,
+      "d_per_city_mean": 0.801,
+      "models": {
+        "K8_NoGate": {
+          "overall": {
+            "MAE": 16.100545,
+            "RMSE": 27.187019,
+            "MAPE_pct": 19.8511
+          }
+        },
+        "wo_Aug_3L": {
+          "overall": {
+            "MAE": 17.324056,
+            "RMSE": 28.219485,
+            "MAPE_pct": 22.2114
+          },
+          "g_per_mean": 0.7886
+        },
+        "FSGPT_3L_s42": {
+          "overall": {
+            "MAE": 13.836496,
+            "RMSE": 23.8394,
+            "MAPE_pct": 16.1428
+          },
+          "g_per_mean": 0.7428
+        },
+        "FSGPT_3L_s43": {
+          "overall": {
+            "MAE": 14.604179,
+            "RMSE": 24.302665,
+            "MAPE_pct": 18.5928
+          },
+          "g_per_mean": 0.7384
+        },
+        "FSGPT_3L_s44": {
+          "overall": {
+            "MAE": 14.067863,
+            "RMSE": 24.031312,
+            "MAPE_pct": 16.877
+          },
+          "g_per_mean": 0.7465
+        }
+      },
+      "fsgpt_3seed_overall_MAE": {
+        "n": 3,
+        "mean": 14.1695,
+        "std": 0.3938,
+        "min": 13.8365,
+        "max": 14.6042,
+        "values": [
+          13.8365,
+          14.6042,
+          14.0679
+        ],
+        "fmt": "14.1695 ± 0.3938"
+      },
+      "fsgpt_3seed_overall_RMSE": {
+        "n": 3,
+        "mean": 24.0578,
+        "std": 0.2328,
+        "min": 23.8394,
+        "max": 24.3027,
+        "values": [
+          23.8394,
+          24.3027,
+          24.0313
+        ],
+        "fmt": "24.0578 ± 0.2328"
+      },
+      "delta_vs_K8_NoGate": {
+        "n": 3,
+        "mean": -1.931,
+        "std": 0.3938,
+        "min": -2.264,
+        "max": -1.4964,
+        "values": [
+          -2.264,
+          -1.4964,
+          -2.0327
+        ],
+        "fmt": "-1.9310 ± 0.3938"
+      },
+      "delta_vs_wo_Aug": {
+        "n": 3,
+        "mean": -3.1545,
+        "std": 0.3938,
+        "min": -3.4876,
+        "max": -2.7199,
+        "values": [
+          -3.4876,
+          -2.7199,
+          -3.2562
+        ],
+        "fmt": "-3.1545 ± 0.3938"
+      },
+      "fsgpt_3seed_g_per": {
+        "n": 3,
+        "mean": 0.7426,
+        "std": 0.0041,
+        "min": 0.7384,
+        "max": 0.7465,
+        "values": [
+          0.7428,
+          0.7384,
+          0.7465
+        ],
+        "fmt": "0.7426 ± 0.0041"
+      }
+    },
+    {
+      "episode": "Holiday_Collapse_minus70pct",
+      "num_windows": 714,
+      "d_per_city_mean": 1.114,
+      "models": {
+        "K8_NoGate": {
+          "overall": {
+            "MAE": 14.905669,
+            "RMSE": 25.901294,
+            "MAPE_pct": 33.4895
+          }
+        },
+        "wo_Aug_3L": {
+          "overall": {
+            "MAE": 15.146232,
+            "RMSE": 26.117417,
+            "MAPE_pct": 34.6721
+          },
+          "g_per_mean": 0.6043
+        },
+        "FSGPT_3L_s42": {
+          "overall": {
+            "MAE": 13.267839,
+            "RMSE": 24.117003,
+            "MAPE_pct": 26.9454
+          },
+          "g_per_mean": 0.5626
+        },
+        "FSGPT_3L_s43": {
+          "overall": {
+            "MAE": 14.898295,
+            "RMSE": 25.607559,
+            "MAPE_pct": 31.6872
+          },
+          "g_per_mean": 0.5587
+        },
+        "FSGPT_3L_s44": {
+          "overall": {
+            "MAE": 13.313343,
+            "RMSE": 24.181176,
+            "MAPE_pct": 26.5891
+          },
+          "g_per_mean": 0.5661
+        }
+      },
+      "fsgpt_3seed_overall_MAE": {
+        "n": 3,
+        "mean": 13.8265,
+        "std": 0.9285,
+        "min": 13.2678,
+        "max": 14.8983,
+        "values": [
+          13.2678,
+          14.8983,
+          13.3133
+        ],
+        "fmt": "13.8265 ± 0.9285"
+      },
+      "fsgpt_3seed_overall_RMSE": {
+        "n": 3,
+        "mean": 24.6352,
+        "std": 0.8427,
+        "min": 24.117,
+        "max": 25.6076,
+        "values": [
+          24.117,
+          25.6076,
+          24.1812
+        ],
+        "fmt": "24.6352 ± 0.8427"
+      },
+      "delta_vs_K8_NoGate": {
+        "n": 3,
+        "mean": -1.0792,
+        "std": 0.9285,
+        "min": -1.6378,
+        "max": -0.0074,
+        "values": [
+          -1.6378,
+          -0.0074,
+          -1.5923
+        ],
+        "fmt": "-1.0792 ± 0.9285"
+      },
+      "delta_vs_wo_Aug": {
+        "n": 3,
+        "mean": -1.3197,
+        "std": 0.9285,
+        "min": -1.8784,
+        "max": -0.2479,
+        "values": [
+          -1.8784,
+          -0.2479,
+          -1.8329
+        ],
+        "fmt": "-1.3197 ± 0.9285"
+      },
+      "fsgpt_3seed_g_per": {
+        "n": 3,
+        "mean": 0.5625,
+        "std": 0.0037,
+        "min": 0.5587,
+        "max": 0.5661,
+        "values": [
+          0.5626,
+          0.5587,
+          0.5661
+        ],
+        "fmt": "0.5625 ± 0.0037"
+      }
+    },
+    {
+      "episode": "Local_Sensor_Drift_10pct_plus1p5std_draw1",
+      "num_windows": 714,
+      "d_per_city_mean": 0.2947,
+      "models": {
+        "K8_NoGate": {
+          "overall": {
+            "MAE": 15.326251,
+            "RMSE": 27.380989,
+            "MAPE_pct": 8.6351
+          },
+          "shocked_nodes": {
+            "MAE": 38.874231,
+            "RMSE": 54.248795,
+            "MAPE_pct": 9.1003
+          },
+          "normal_nodes": {
+            "MAE": 12.700273,
+            "RMSE": 22.475323,
+            "MAPE_pct": 8.5833
+          }
+        },
+        "wo_Aug_3L": {
+          "overall": {
+            "MAE": 15.33843,
+            "RMSE": 27.398227,
+            "MAPE_pct": 8.6267
+          },
+          "shocked_nodes": {
+            "MAE": 39.145431,
+            "RMSE": 54.430821,
+            "MAPE_pct": 9.0653
+          },
+          "normal_nodes": {
+            "MAE": 12.683567,
+            "RMSE": 22.44958,
+            "MAPE_pct": 8.5778
+          },
+          "g_per_mean": 0.9512,
+          "g_per_shocked_nodes": 0.5915,
+          "g_per_normal_nodes": 0.9912
+        },
+        "FSGPT_3L_s42": {
+          "overall": {
+            "MAE": 15.789169,
+            "RMSE": 27.708136,
+            "MAPE_pct": 8.6892
+          },
+          "shocked_nodes": {
+            "MAE": 40.650138,
+            "RMSE": 55.8635,
+            "MAPE_pct": 9.3618
+          },
+          "normal_nodes": {
+            "MAE": 13.016772,
+            "RMSE": 22.479873,
+            "MAPE_pct": 8.6142
+          },
+          "g_per_mean": 0.9441,
+          "g_per_shocked_nodes": 0.5541,
+          "g_per_normal_nodes": 0.9874
+        },
+        "FSGPT_3L_s43": {
+          "overall": {
+            "MAE": 15.53939,
+            "RMSE": 27.485045,
+            "MAPE_pct": 8.6807
+          },
+          "shocked_nodes": {
+            "MAE": 39.673771,
+            "RMSE": 54.873959,
+            "MAPE_pct": 9.1955
+          },
+          "normal_nodes": {
+            "MAE": 12.848019,
+            "RMSE": 22.447235,
+            "MAPE_pct": 8.6233
+          },
+          "g_per_mean": 0.9429,
+          "g_per_shocked_nodes": 0.5444,
+          "g_per_normal_nodes": 0.9872
+        },
+        "FSGPT_3L_s44": {
+          "overall": {
+            "MAE": 15.504387,
+            "RMSE": 27.542364,
+            "MAPE_pct": 8.5611
+          },
+          "shocked_nodes": {
+            "MAE": 39.416212,
+            "RMSE": 55.164779,
+            "MAPE_pct": 9.0627
+          },
+          "normal_nodes": {
+            "MAE": 12.837835,
+            "RMSE": 22.445834,
+            "MAPE_pct": 8.5052
+          },
+          "g_per_mean": 0.9448,
+          "g_per_shocked_nodes": 0.5552,
+          "g_per_normal_nodes": 0.9881
+        }
+      },
+      "fsgpt_3seed_overall_MAE": {
+        "n": 3,
+        "mean": 15.611,
+        "std": 0.1553,
+        "min": 15.5044,
+        "max": 15.7892,
+        "values": [
+          15.7892,
+          15.5394,
+          15.5044
+        ],
+        "fmt": "15.6110 ± 0.1553"
+      },
+      "fsgpt_3seed_overall_RMSE": {
+        "n": 3,
+        "mean": 27.5785,
+        "std": 0.1159,
+        "min": 27.485,
+        "max": 27.7081,
+        "values": [
+          27.7081,
+          27.485,
+          27.5424
+        ],
+        "fmt": "27.5785 ± 0.1159"
+      },
+      "delta_vs_K8_NoGate": {
+        "n": 3,
+        "mean": 0.2847,
+        "std": 0.1553,
+        "min": 0.1781,
+        "max": 0.4629,
+        "values": [
+          0.4629,
+          0.2131,
+          0.1781
+        ],
+        "fmt": "0.2847 ± 0.1553"
+      },
+      "delta_vs_wo_Aug": {
+        "n": 3,
+        "mean": 0.2726,
+        "std": 0.1553,
+        "min": 0.166,
+        "max": 0.4507,
+        "values": [
+          0.4507,
+          0.201,
+          0.166
+        ],
+        "fmt": "0.2726 ± 0.1553"
+      },
+      "fsgpt_3seed_g_per": {
+        "n": 3,
+        "mean": 0.9439,
+        "std": 0.001,
+        "min": 0.9429,
+        "max": 0.9448,
+        "values": [
+          0.9441,
+          0.9429,
+          0.9448
+        ],
+        "fmt": "0.9439 ± 0.0010"
+      },
+      "fsgpt_3seed_shocked_nodes_MAE": {
+        "n": 3,
+        "mean": 39.9134,
+        "std": 0.6509,
+        "min": 39.4162,
+        "max": 40.6501,
+        "values": [
+          40.6501,
+          39.6738,
+          39.4162
+        ],
+        "fmt": "39.9134 ± 0.6509"
+      },
+      "delta_shocked_vs_NoGate": {
+        "n": 3,
+        "mean": 1.0391,
+        "std": 0.6509,
+        "min": 0.542,
+        "max": 1.7759,
+        "values": [
+          1.7759,
+          0.7995,
+          0.542
+        ],
+        "fmt": "1.0391 ± 0.6509"
+      },
+      "fsgpt_3seed_normal_nodes_MAE": {
+        "n": 3,
+        "mean": 12.9009,
+        "std": 0.1005,
+        "min": 12.8378,
+        "max": 13.0168,
+        "values": [
+          13.0168,
+          12.848,
+          12.8378
+        ],
+        "fmt": "12.9009 ± 0.1005"
+      },
+      "delta_normal_vs_NoGate": {
+        "n": 3,
+        "mean": 0.2006,
+        "std": 0.1005,
+        "min": 0.1376,
+        "max": 0.3165,
+        "values": [
+          0.3165,
+          0.1477,
+          0.1376
+        ],
+        "fmt": "0.2006 ± 0.1005"
+      },
+      "fsgpt_3seed_g_per_shocked": {
+        "n": 3,
+        "mean": 0.5512,
+        "std": 0.0059,
+        "min": 0.5444,
+        "max": 0.5552,
+        "values": [
+          0.5541,
+          0.5444,
+          0.5552
+        ],
+        "fmt": "0.5512 ± 0.0059"
+      },
+      "fsgpt_3seed_g_per_normal": {
+        "n": 3,
+        "mean": 0.9876,
+        "std": 0.0005,
+        "min": 0.9872,
+        "max": 0.9881,
+        "values": [
+          0.9874,
+          0.9872,
+          0.9881
+        ],
+        "fmt": "0.9876 ± 0.0005"
+      }
+    },
+    {
+      "episode": "Local_Sensor_Drift_10pct_plus1p5std_draw2",
+      "num_windows": 714,
+      "d_per_city_mean": 0.2904,
+      "models": {
+        "K8_NoGate": {
+          "overall": {
+            "MAE": 15.409701,
+            "RMSE": 28.087352,
+            "MAPE_pct": 8.6173
+          },
+          "shocked_nodes": {
+            "MAE": 44.590128,
+            "RMSE": 60.397728,
+            "MAPE_pct": 10.2599
+          },
+          "normal_nodes": {
+            "MAE": 12.155314,
+            "RMSE": 21.680568,
+            "MAPE_pct": 8.4342
+          }
+        },
+        "wo_Aug_3L": {
+          "overall": {
+            "MAE": 15.363317,
+            "RMSE": 27.964773,
+            "MAPE_pct": 8.6228
+          },
+          "shocked_nodes": {
+            "MAE": 44.299546,
+            "RMSE": 59.911897,
+            "MAPE_pct": 10.1019
+          },
+          "normal_nodes": {
+            "MAE": 12.136164,
+            "RMSE": 21.65476,
+            "MAPE_pct": 8.4579
+          },
+          "g_per_mean": 0.9516,
+          "g_per_shocked_nodes": 0.5851,
+          "g_per_normal_nodes": 0.9924
+        },
+        "FSGPT_3L_s42": {
+          "overall": {
+            "MAE": 15.845183,
+            "RMSE": 28.370269,
+            "MAPE_pct": 8.6378
+          },
+          "shocked_nodes": {
+            "MAE": 46.312855,
+            "RMSE": 61.662237,
+            "MAPE_pct": 10.4599
+          },
+          "normal_nodes": {
+            "MAE": 12.447235,
+            "RMSE": 21.69303,
+            "MAPE_pct": 8.4346
+          },
+          "g_per_mean": 0.9449,
+          "g_per_shocked_nodes": 0.5486,
+          "g_per_normal_nodes": 0.9889
+        },
+        "FSGPT_3L_s43": {
+          "overall": {
+            "MAE": 15.666895,
+            "RMSE": 28.291933,
+            "MAPE_pct": 8.6117
+          },
+          "shocked_nodes": {
+            "MAE": 45.684072,
+            "RMSE": 61.415533,
+            "MAPE_pct": 10.3985
+          },
+          "normal_nodes": {
+            "MAE": 12.319189,
+            "RMSE": 21.657337,
+            "MAPE_pct": 8.4124
+          },
+          "g_per_mean": 0.9437,
+          "g_per_shocked_nodes": 0.5391,
+          "g_per_normal_nodes": 0.9887
+        },
+        "FSGPT_3L_s44": {
+          "overall": {
+            "MAE": 15.627582,
+            "RMSE": 28.293098,
+            "MAPE_pct": 8.5967
+          },
+          "shocked_nodes": {
+            "MAE": 45.075703,
+            "RMSE": 61.331983,
+            "MAPE_pct": 10.154
+          },
+          "normal_nodes": {
+            "MAE": 12.34334,
+            "RMSE": 21.685416,
+            "MAPE_pct": 8.4231
+          },
+          "g_per_mean": 0.9456,
+          "g_per_shocked_nodes": 0.5496,
+          "g_per_normal_nodes": 0.9896
+        }
+      },
+      "fsgpt_3seed_overall_MAE": {
+        "n": 3,
+        "mean": 15.7132,
+        "std": 0.116,
+        "min": 15.6276,
+        "max": 15.8452,
+        "values": [
+          15.8452,
+          15.6669,
+          15.6276
+        ],
+        "fmt": "15.7132 ± 0.1160"
+      },
+      "fsgpt_3seed_overall_RMSE": {
+        "n": 3,
+        "mean": 28.3184,
+        "std": 0.0449,
+        "min": 28.2919,
+        "max": 28.3703,
+        "values": [
+          28.3703,
+          28.2919,
+          28.2931
+        ],
+        "fmt": "28.3184 ± 0.0449"
+      },
+      "delta_vs_K8_NoGate": {
+        "n": 3,
+        "mean": 0.3035,
+        "std": 0.116,
+        "min": 0.2179,
+        "max": 0.4355,
+        "values": [
+          0.4355,
+          0.2572,
+          0.2179
+        ],
+        "fmt": "0.3035 ± 0.1160"
+      },
+      "delta_vs_wo_Aug": {
+        "n": 3,
+        "mean": 0.3499,
+        "std": 0.116,
+        "min": 0.2643,
+        "max": 0.4819,
+        "values": [
+          0.4819,
+          0.3036,
+          0.2643
+        ],
+        "fmt": "0.3499 ± 0.1160"
+      },
+      "fsgpt_3seed_g_per": {
+        "n": 3,
+        "mean": 0.9447,
+        "std": 0.001,
+        "min": 0.9437,
+        "max": 0.9456,
+        "values": [
+          0.9449,
+          0.9437,
+          0.9456
+        ],
+        "fmt": "0.9447 ± 0.0010"
+      },
+      "fsgpt_3seed_shocked_nodes_MAE": {
+        "n": 3,
+        "mean": 45.6909,
+        "std": 0.6186,
+        "min": 45.0757,
+        "max": 46.3129,
+        "values": [
+          46.3129,
+          45.6841,
+          45.0757
+        ],
+        "fmt": "45.6909 ± 0.6186"
+      },
+      "delta_shocked_vs_NoGate": {
+        "n": 3,
+        "mean": 1.1007,
+        "std": 0.6186,
+        "min": 0.4856,
+        "max": 1.7227,
+        "values": [
+          1.7227,
+          1.0939,
+          0.4856
+        ],
+        "fmt": "1.1007 ± 0.6186"
+      },
+      "fsgpt_3seed_normal_nodes_MAE": {
+        "n": 3,
+        "mean": 12.3699,
+        "std": 0.068,
+        "min": 12.3192,
+        "max": 12.4472,
+        "values": [
+          12.4472,
+          12.3192,
+          12.3433
+        ],
+        "fmt": "12.3699 ± 0.0680"
+      },
+      "delta_normal_vs_NoGate": {
+        "n": 3,
+        "mean": 0.2146,
+        "std": 0.068,
+        "min": 0.1639,
+        "max": 0.2919,
+        "values": [
+          0.2919,
+          0.1639,
+          0.188
+        ],
+        "fmt": "0.2146 ± 0.0680"
+      },
+      "fsgpt_3seed_g_per_shocked": {
+        "n": 3,
+        "mean": 0.5458,
+        "std": 0.0058,
+        "min": 0.5391,
+        "max": 0.5496,
+        "values": [
+          0.5486,
+          0.5391,
+          0.5496
+        ],
+        "fmt": "0.5458 ± 0.0058"
+      },
+      "fsgpt_3seed_g_per_normal": {
+        "n": 3,
+        "mean": 0.9891,
+        "std": 0.0005,
+        "min": 0.9887,
+        "max": 0.9896,
+        "values": [
+          0.9889,
+          0.9887,
+          0.9896
+        ],
+        "fmt": "0.9891 ± 0.0005"
+      }
+    },
+    {
+      "episode": "Local_Sensor_Drift_10pct_plus1p5std_draw3",
+      "num_windows": 714,
+      "d_per_city_mean": 0.2932,
+      "models": {
+        "K8_NoGate": {
+          "overall": {
+            "MAE": 14.792918,
+            "RMSE": 25.921718,
+            "MAPE_pct": 8.4531
+          },
+          "shocked_nodes": {
+            "MAE": 33.791078,
+            "RMSE": 46.683849,
+            "MAPE_pct": 8.7497
+          },
+          "normal_nodes": {
+            "MAE": 12.675228,
+            "RMSE": 22.447788,
+            "MAPE_pct": 8.42
+          }
+        },
+        "wo_Aug_3L": {
+          "overall": {
+            "MAE": 14.783187,
+            "RMSE": 25.838478,
+            "MAPE_pct": 8.4313
+          },
+          "shocked_nodes": {
+            "MAE": 33.741479,
+            "RMSE": 46.339098,
+            "MAPE_pct": 8.6262
+          },
+          "normal_nodes": {
+            "MAE": 12.669941,
+            "RMSE": 22.420731,
+            "MAPE_pct": 8.4096
+          },
+          "g_per_mean": 0.9516,
+          "g_per_shocked_nodes": 0.5933,
+          "g_per_normal_nodes": 0.9914
+        },
+        "FSGPT_3L_s42": {
+          "overall": {
+            "MAE": 15.06288,
+            "RMSE": 25.885687,
+            "MAPE_pct": 8.4862
+          },
+          "shocked_nodes": {
+            "MAE": 34.260027,
+            "RMSE": 46.580408,
+            "MAPE_pct": 8.6497
+          },
+          "normal_nodes": {
+            "MAE": 12.923009,
+            "RMSE": 22.425518,
+            "MAPE_pct": 8.468
+          },
+          "g_per_mean": 0.9447,
+          "g_per_shocked_nodes": 0.5562,
+          "g_per_normal_nodes": 0.9878
+        },
+        "FSGPT_3L_s43": {
+          "overall": {
+            "MAE": 14.955915,
+            "RMSE": 25.877347,
+            "MAPE_pct": 8.4886
+          },
+          "shocked_nodes": {
+            "MAE": 34.174549,
+            "RMSE": 46.549591,
+            "MAPE_pct": 8.7113
+          },
+          "normal_nodes": {
+            "MAE": 12.813649,
+            "RMSE": 22.421952,
+            "MAPE_pct": 8.4638
+          },
+          "g_per_mean": 0.9434,
+          "g_per_shocked_nodes": 0.5467,
+          "g_per_normal_nodes": 0.9875
+        },
+        "FSGPT_3L_s44": {
+          "overall": {
+            "MAE": 14.857816,
+            "RMSE": 25.728735,
+            "MAPE_pct": 8.3899
+          },
+          "shocked_nodes": {
+            "MAE": 33.227271,
+            "RMSE": 45.700109,
+            "MAPE_pct": 8.4311
+          },
+          "normal_nodes": {
+            "MAE": 12.810207,
+            "RMSE": 22.426656,
+            "MAPE_pct": 8.3853
+          },
+          "g_per_mean": 0.9454,
+          "g_per_shocked_nodes": 0.5573,
+          "g_per_normal_nodes": 0.9885
+        }
+      },
+      "fsgpt_3seed_overall_MAE": {
+        "n": 3,
+        "mean": 14.9589,
+        "std": 0.1026,
+        "min": 14.8578,
+        "max": 15.0629,
+        "values": [
+          15.0629,
+          14.9559,
+          14.8578
+        ],
+        "fmt": "14.9589 ± 0.1026"
+      },
+      "fsgpt_3seed_overall_RMSE": {
+        "n": 3,
+        "mean": 25.8306,
+        "std": 0.0883,
+        "min": 25.7287,
+        "max": 25.8857,
+        "values": [
+          25.8857,
+          25.8773,
+          25.7287
+        ],
+        "fmt": "25.8306 ± 0.0883"
+      },
+      "delta_vs_K8_NoGate": {
+        "n": 3,
+        "mean": 0.166,
+        "std": 0.1026,
+        "min": 0.0649,
+        "max": 0.27,
+        "values": [
+          0.27,
+          0.163,
+          0.0649
+        ],
+        "fmt": "0.1660 ± 0.1026"
+      },
+      "delta_vs_wo_Aug": {
+        "n": 3,
+        "mean": 0.1757,
+        "std": 0.1026,
+        "min": 0.0746,
+        "max": 0.2797,
+        "values": [
+          0.2797,
+          0.1727,
+          0.0746
+        ],
+        "fmt": "0.1757 ± 0.1026"
+      },
+      "fsgpt_3seed_g_per": {
+        "n": 3,
+        "mean": 0.9445,
+        "std": 0.001,
+        "min": 0.9434,
+        "max": 0.9454,
+        "values": [
+          0.9447,
+          0.9434,
+          0.9454
+        ],
+        "fmt": "0.9445 ± 0.0010"
+      },
+      "fsgpt_3seed_shocked_nodes_MAE": {
+        "n": 3,
+        "mean": 33.8873,
+        "std": 0.5732,
+        "min": 33.2273,
+        "max": 34.26,
+        "values": [
+          34.26,
+          34.1745,
+          33.2273
+        ],
+        "fmt": "33.8873 ± 0.5732"
+      },
+      "delta_shocked_vs_NoGate": {
+        "n": 3,
+        "mean": 0.0962,
+        "std": 0.5732,
+        "min": -0.5638,
+        "max": 0.4689,
+        "values": [
+          0.4689,
+          0.3835,
+          -0.5638
+        ],
+        "fmt": "0.0962 ± 0.5732"
+      },
+      "fsgpt_3seed_normal_nodes_MAE": {
+        "n": 3,
+        "mean": 12.849,
+        "std": 0.0642,
+        "min": 12.8102,
+        "max": 12.923,
+        "values": [
+          12.923,
+          12.8136,
+          12.8102
+        ],
+        "fmt": "12.8490 ± 0.0642"
+      },
+      "delta_normal_vs_NoGate": {
+        "n": 3,
+        "mean": 0.1737,
+        "std": 0.0642,
+        "min": 0.135,
+        "max": 0.2478,
+        "values": [
+          0.2478,
+          0.1384,
+          0.135
+        ],
+        "fmt": "0.1737 ± 0.0642"
+      },
+      "fsgpt_3seed_g_per_shocked": {
+        "n": 3,
+        "mean": 0.5534,
+        "std": 0.0058,
+        "min": 0.5467,
+        "max": 0.5573,
+        "values": [
+          0.5562,
+          0.5467,
+          0.5573
+        ],
+        "fmt": "0.5534 ± 0.0058"
+      },
+      "fsgpt_3seed_g_per_normal": {
+        "n": 3,
+        "mean": 0.9879,
+        "std": 0.0005,
+        "min": 0.9875,
+        "max": 0.9885,
+        "values": [
+          0.9878,
+          0.9875,
+          0.9885
+        ],
+        "fmt": "0.9879 ± 0.0005"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+dataset,seed,selection_criterion,total_epochs,best_val_epoch,best_val_MAE,final_ep_val_MAE,val_gap_final_minus_best,last20ep_val_mean,last20ep_val_std,test_MAE,test_RMSE,test_MAPE_pct
+PEMS03,42,min(val/MAE) strictly on validation split,200,199,12.8926,12.8935,0.0009,12.9077,0.0075,13.7242,24.0087,13.16
+PEMS03,43,min(val/MAE) strictly on validation split,200,199,12.9167,12.9294,0.0127,12.9354,0.0082,13.7524,24.3335,13.05
+PEMS03,44,min(val/MAE) strictly on validation split,200,193,12.9507,12.9532,0.0025,12.9622,0.0075,13.8016,24.6829,13.45
+PEMS04,42,min(val/MAE) strictly on validation split,200,190,17.7765,17.7794,0.0029,17.7852,0.006,17.5979,29.1889,11.96
+PEMS04,43,min(val/MAE) strictly on validation split,200,192,17.7707,17.7791,0.0084,17.7828,0.0074,17.5569,29.1039,12.0
+PEMS04,44,min(val/MAE) strictly on validation split,200,193,17.7736,17.7919,0.0183,17.7919,0.0086,17.5747,29.1167,11.92
+PEMS07,42,min(val/MAE) strictly on validation split,200,200,18.0241,18.0241,0.0,18.0363,0.0056,17.6598,30.9286,7.26
+PEMS07,43,min(val/MAE) strictly on validation split,200,197,18.01,18.0282,0.0182,18.0236,0.0061,17.6748,30.9396,7.31
+PEMS07,44,min(val/MAE) strictly on validation split,200,198,17.9955,18.01,0.0145,18.0083,0.0065,17.6748,30.9036,7.29
+PEMS08,42,min(val/MAE) strictly on validation split,200,192,12.7387,12.7495,0.0108,12.749,0.0068,12.3779,21.9517,8.18
+PEMS08,43,min(val/MAE) strictly on validation split,200,200,12.717,12.717,0.0,12.728,0.0081,12.3818,21.9797,8.24
+PEMS08,44,min(val/MAE) strictly on validation split,200,190,12.733,12.7364,0.0034,12.7445,0.0059,12.374,21.9553,8.18
